@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Advanced Stopwatch</title>
+
+    <style>
+
+        body{
+            background:#111;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            margin:0;
+            font-family:Arial;
+        }
+
+        .container{
+            text-align:center;
+        }
+
+        h1{
+            color:lawngreen;
+            font-size:60px;
+            text-shadow:0 0 20px lawngreen;
+        }
+
+        #time{
+            color:white;
+            font-size:65px;
+            border:4px solid lawngreen;
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 0 25px lawngreen;
+            margin:30px;
+        }
+
+        button{
+            background:lawngreen;
+            border:none;
+            padding:15px 30px;
+            margin:10px;
+            font-size:22px;
+            border-radius:10px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Stopwatch ⏱️</h1>
+
+        <div id="time">00:00:00:00</div>
+
+        <button onclick="startWatch()">Start</button>
+
+        <button onclick="stopWatch()">Stop</button>
+
+        <button onclick="resetWatch()">Reset</button>
+
+    </div>
+
+    <script>
+
+        let ms = 0;
+        let sec = 0;
+        let min = 0;
+        let hr = 0;
+
+        let timer;
+
+        function stopwatch(){
+
+            ms++;
+
+            if(ms == 100){
+                ms = 0;
+                sec++;
+            }
+
+            if(sec == 60){
+                sec = 0;
+                min++;
+            }
+
+            if(min == 60){
+                min = 0;
+                hr++;
+            }
+
+            let h = hr < 10 ? "0"+hr : hr;
+            let m = min < 10 ? "0"+min : min;
+            let s = sec < 10 ? "0"+sec : sec;
+            let milli = ms < 10 ? "0"+ms : ms;
+
+            document.getElementById("time").innerHTML =
+            h + ":" + m + ":" + s + ":" + milli;
+
+        }
+
+        function startWatch(){
+
+            timer = setInterval(stopwatch,10);
+
+        }
+
+        function stopWatch(){
+
+            clearInterval(timer);
+
+        }
+
+        function resetWatch(){
+
+            clearInterval(timer);
+
+            ms = 0;
+            sec = 0;
+            min = 0;
+            hr = 0;
+
+            document.getElementById("time").innerHTML =
+            "00:00:00:00";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
